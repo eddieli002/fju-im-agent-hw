@@ -61,7 +61,7 @@
 <p><strong>範例組做了什麼</strong>：系所修業路徑判定。輸入一個學生的個案與一個問題，系統用三個代理回答——
 <strong>主張代理</strong>（就是執行代理）讀規章下判定、<strong>查核代理</strong>自己檢索規章來查核、<strong>裁決代理</strong>給出最終結論。這就是 W13 課堂範例骨架。</p>
 <p><strong>哪些是真的</strong>：系統的行為、執行紀錄與所有數字，都取自老師在 W13 課堂範例骨架的一次實跑。
-<strong>哪些是假設的</strong>：12/30 當天的過程、驗收單上的結果與回饋、修訂後的結果，以及範例組 HW6 讀了哪幾篇、採用了什麼（論文本身與它們的內容是真的，取自 HW6 指定閱讀清單）。</p>
+<strong>哪些是假設的</strong>：12/30 當天的過程、驗收單上的結果與回饋、修訂後的結果，範例組 HW6 讀了哪幾篇、採用了什麼（論文本身與它們的內容是真的，取自 HW6 指定閱讀清單），以及組員乙的個人貢獻說明。</p>
 <p>虛線框標「老師註」的地方，是寫給你們看的提醒，不是範例組寫的東西。
 <strong>這個題材不能當期末題目</strong>；規則以 <code>期末報告說明.md</code> 為準，本範例與說明不一致時，以說明為準。</p>
 </div>
@@ -146,7 +146,7 @@
 <div class="tnote"><span class="tlbl">老師註</span><strong>這張圖不在繳交要求內。</strong> 是老師為了幫你們讀懂上面那份紀錄而畫的：JSONL 一行一個事件，不容易看出來回。你們如果覺得有助於說明 Demo 情境，可以放進投影片第 4 段，但不畫也不扣分。</div>
 
 <h3>1-2　過程：12/30 當天 35 分鐘</h3>
-<table class="grid"><thead><tr><th>時間</th><th>誰</th><th>做什麼</th></tr></thead><tbody><tr><td>0:00</td><td>範例組（組員乙）</td><td><strong>一上台就按下執行 A1</strong>，系統在背景跑</td></tr><tr><td>0:00–25:00</td><td>範例組</td><td>依 ① 的大綱報告，每人講一段</td></tr><tr><td>25:00–32:00</td><td>老師</td><td>打開剛才那一次的紀錄，依驗收清單逐項看（下表）</td></tr><tr><td>32:00–35:00</td><td>下一組</td><td>換場</td></tr></tbody></table>
+<table class="grid"><thead><tr><th>時間</th><th>誰</th><th>做什麼</th></tr></thead><tbody><tr><td>0:00</td><td>範例組（組員乙）</td><td><strong>一上台就按下執行 A1</strong>，系統在背景跑</td></tr><tr><td>0:00–25:00</td><td>範例組</td><td>依 ① 的投影片報告，每人講一段</td></tr><tr><td>25:00–32:00</td><td>老師</td><td>打開剛才那一次的紀錄，依驗收清單逐項看（下表）</td></tr><tr><td>32:00–35:00</td><td>下一組</td><td>換場</td></tr></tbody></table>
 <div class="tnote"><span class="tlbl">老師註</span>下表假設現場這一次跑出來的紀錄，跟 12/28 交的那份相同。實際上 LLM 每次跑的結果不一定一樣——所以驗收看的是<strong>現場這一次</strong>。</div>
 <p class="lbl">老師驗收時看了什麼</p>
 <table class="grid"><thead><tr><th>驗收項目</th><th>看紀錄的哪裡</th><th>看到什麼</th></tr></thead><tbody><tr><td>1　Demo 情境當場跑完</td><td><code>seq 11</code>（<code>final</code>）</td><td>跑完了，但最終結論是<strong>空字串</strong>，也沒有依據與信心值——裁決代理的輸出解析失敗</td></tr><tr><td>2　查詢原文與證據 id</td><td><code>seq 2</code>（<code>retrieval</code>）</td><td>查詢是查核代理自己發的（<code>actor</code> 是查核代理），但內容「第七條（一）」<strong>就是 <code>seq 1</code> 主張代理講的依據</strong>；取回的 10 筆證據沒有一筆是系修業規則</td></tr><tr><td>3　退回重做</td><td><code>seq 3</code>–<code>seq 4</code>、<code>seq 6</code>–<code>seq 7</code></td><td><strong>第一次退回是程式觸發的</strong>：查核代理的原始輸出開頭其實是 AGREE，但太長被截斷、解析失敗，程式把它當成「不同意」，還替它送出「我認為應該是「？」」。第二次退回才是查核代理真的不同意，理由卻是「第七條（四）不存在」——它根本沒查過那一條</td></tr><tr><td>4　三個洞</td><td>整份紀錄</td><td>沒有記 token 用量（洞 ③ 沒補）；<code>seq 11</code> 解析失敗（洞 ②′ 沒補）</td></tr><tr><td>5　答辯</td><td>提問</td><td>核心一問答「裁決代理」，說得出理由。老師追問了模型大小的問題</td></tr></tbody></table>
@@ -166,8 +166,7 @@
 
 <section id="p2">
 <h2>二、1/13 成果報告</h2>
-<p class="q">範例組拿著 1-3 那張驗收單修訂系統，1/13 交出下面這份報告。<strong>報告最前面的回應表，就是逐條回覆驗收單上的 F01–F05</strong>——
-老師看報告時，第一件事就是對照驗收單，看每一條有沒有處理。</p>
+<p class="q">範例組拿著 1-3 那張驗收單修訂系統，1/13 交出下面這份報告。<strong>報告最前面的回應表，逐條回覆驗收單上的 F01–F05</strong>，可以和驗收單一條一條對照。</p>
 <div class="tnote"><span class="tlbl">老師註</span><strong>你們用同一個資料夾的 <code>成果報告範本.docx</code> 寫</strong>：章節與表格都排好了，寫完轉存 PDF。下面是範例組照範本寫出來的樣子（節錄）。</div>
 
 <div class="paper">
@@ -176,7 +175,7 @@
 
 <h3>回饋回應表</h3>
 <table class="grid"><thead><tr><th>編號</th><th>回饋原文（照抄）</th><th>處理</th><th>改了什麼、改在哪裡</th><th>證據</th><th>不採納或部分採納的理由</th></tr></thead><tbody><tr><td>F01</td><td>查核代理的查詢是「第七條（一）」，這就是執行代理給的依據。這樣算獨立重查嗎？</td><td><strong>採納</strong></td><td>查核代理的查詢提示<strong>拿掉主張代理的依據</strong>，只給個案原文；查詢改由它從個案自己產生。改在查核代理的提示詞（§6）</td><td>附錄 B：三種情境重跑，看 <code>retrieval</code> 事件的 <code>query</code> 欄是否還是對方的條號。§8 原本是 3 次裡 3 次照抄，附改後的次數</td><td>—</td></tr><tr><td>F02</td><td>第一輪查核代理明明寫了 AGREE，為什麼進了第二輪？</td><td><strong>採納</strong></td><td>查核代理的輸出解析失敗時，程式<strong>不再當成「不同意」</strong>，改為重問一次、再失敗就標記「查核失敗」交給人。紀錄另記一行 <code>actor</code> 為「程式」的事件</td><td>附錄 B：A1 重跑紀錄，<code>seq 3</code> 的 <code>decision</code> 不再是「第二輪」</td><td>—</td></tr><tr><td>F03</td><td>查核代理說第七條（四）「不存在」，它有查過嗎？</td><td><strong>採納</strong></td><td>查核代理要說某一條不存在之前，<strong>必須先檢索那一條</strong>；沒有取回，只能說「我沒查到」，不能說「不存在」。改在查核代理的提示詞</td><td>附錄 B：A1 重跑紀錄，第二輪出現一筆 <code>query</code> 含「第七條（四）」的 <code>retrieval</code> 事件</td><td>—</td></tr><tr><td>F04</td><td>裁決代理的輸出解析失敗，最終結論是空的。</td><td><strong>採納</strong></td><td>裁決代理改為輸出固定欄位的 JSON（<code>conclusion</code> 只能從選項中選一個），解析失敗時重問一次、再失敗就升級給人。這是洞 ②′</td><td>附錄 B：三種情境重跑，<code>final</code> 事件的 <code>conclusion</code> 不再是空的</td><td>—</td></tr><tr><td>F05</td><td>要不要換更大的模型試試？</td><td><strong>不採納</strong></td><td>—</td><td>—</td><td>§7 的問題是查核代理<strong>照抄對方的依據去查</strong>、<strong>沒查到就說不存在</strong>，這兩件都是設計問題，F01、F03 先改。換模型會同時改變三個代理，就分不出是哪個改動造成的差別。列入 §8 的下一步</td></tr></tbody></table>
-<div class="tnote"><span class="tlbl">老師註</span>「證據」欄在真正的報告裡要放<strong>真的東西</strong>（改前改後對照、重跑紀錄）。範例沒有實際修訂，只寫該放什麼。</div>
+<div class="tnote"><span class="tlbl">老師註</span>「證據」欄在你們的報告裡要放<strong>實際的改前改後對照與重跑紀錄</strong>。範例組沒有實際修訂，所以只寫出該放什麼。</div>
 
 <h3>§1　研究題目與定位</h3>
 <div class="box">替系辦助理與研究生判定「某一項修業規定是否構成畢業或口試的障礙」：輸入個案與問題，輸出結論、依據條號與信心值，並留下可以逐步核對的執行紀錄。</div>
@@ -197,7 +196,7 @@
 <table class="kv"><tbody><tr><th>退回重做的規則</th><td>查核代理不同意，就由主張代理重判，最多 4 輪；之後交裁決代理</td></tr><tr><th>核心一問：哪一個「代理」其實不是代理？</th><td><strong>裁決代理。</strong> 它不檢索、看不到個案與規章，只讀兩個代理的說法——它做的事比較像「把兩段話整理成一句結論」的格式轉換步驟，而不是一個能獨立判斷的代理</td></tr></tbody></table>
 <p class="lbl">架構的每一處設計從哪裡來</p>
 <table class="grid"><thead><tr><th>設計</th><th>什麼時候加的</th><th>從哪裡來</th></tr></thead><tbody><tr><td>查核代理看不到主張代理拿到的規章片段</td><td>HW6</td><td>MARCH（§3）</td></tr><tr><td>查核代理先自己檢索，再判斷</td><td>HW6</td><td>Markov Chain Debate（§3）</td></tr><tr><td>退回重做最多 4 輪，之後交給裁決代理</td><td>HW6</td><td>Why Do Multi-Agent LLM Systems Fail?（§3）</td></tr><tr><td>查詢只給個案原文，不給主張代理的依據</td><td>1/13</td><td>回饋 F01。HW6 就說要「自己產生查詢」，12/30 才發現沒做到</td></tr><tr><td>沒查到只能說「我沒查到」，不能說「不存在」</td><td>1/13</td><td>回饋 F03。回頭採用 Markov Chain Debate 原本沒採用的「證據不足」狀態</td></tr><tr><td>查核回覆解析失敗時，不當成「不同意」</td><td>1/13</td><td>回饋 F02</td></tr><tr><td>裁決代理輸出固定欄位</td><td>1/13</td><td>回饋 F04</td></tr></tbody></table>
-<div class="tnote"><span class="tlbl">老師註</span>§6 在真正的報告裡要放架構圖與完整的角色六欄表定稿，範例只列與 §7 有關的欄位。「從哪裡來」這張表是要讓老師一眼看出：哪些設計是讀文獻來的、哪些是 12/30 被指出問題才改的。</div>
+<div class="tnote"><span class="tlbl">老師註</span>§6 在真正的報告裡要放架構圖與完整的角色六欄表定稿，範例只列與 §7 有關的欄位。「從哪裡來」這張表讓讀者看出：哪些設計是讀文獻來的、哪些是 12/30 被指出問題才改的。</div>
 
 <h3>§7　三種情境的比較</h3>
 <p class="lbl">① 三種情境</p>
@@ -209,7 +208,7 @@
 <tbody><tr><td><strong>A1　退回重做</strong></td><td>構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td>第 2 輪曾改對「構成障礙」，被查核代理以「第七條（四）不存在」駁回；第 3 輪改回錯的</td><td><strong>兩邊都錯</strong></td><td><div class="bar"><span style="width:100%"></span></div>159.3 秒</td></tr><tr><td><strong>A4　一輪就同意</strong></td><td>構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td>第 1 輪 AGREE，直接接受</td><td><strong>兩邊都錯</strong></td><td><div class="bar"><span style="width:26%"></span></div>41.8 秒</td></tr><tr><td><strong>A5　一輪就同意</strong></td><td>資訊不足</td><td><span class="ok">✓</span> 資訊不足</td><td><span class="ok">✓</span> 資訊不足</td><td>第 1 輪 AGREE，直接接受</td><td><strong>兩邊都對</strong></td><td><div class="bar"><span style="width:31%"></span></div>50.1 秒</td></tr></tbody>
 </table><figcaption>圖 7-1　三種情境 × 兩種跑法。三題的<strong>最終輸出全部是空的</strong>（裁決代理解析失敗，見回應表 F04），
 所以「完整系統」欄填的是兩個代理最後同意的結論。token 沒有記錄（洞 ③），只能放秒數。</figcaption></figure>
-<div class="tnote"><span class="tlbl">老師註</span>「只用執行代理」<strong>你們要真的另跑一次</strong>（拿掉查核代理，主張代理的第一個答案就是最終答案），兩次都留紀錄放附錄。範例組這裡偷懶了，而且在報告裡照實寫出來——偷懶要寫，不能藏。</div>
+<div class="tnote"><span class="tlbl">老師註</span>「只用執行代理」<strong>你們要真的另跑一次</strong>（拿掉查核代理，主張代理的第一個答案就是最終答案），兩次都留紀錄放附錄。範例組沒有另跑，並在報告裡寫明這是限制。沒有做到的部分要照實寫出來，不能略過不提。</div>
 <p class="lbl">④ 失敗案例：A1 的第二輪</p>
 <div class="box">紀錄 <code>seq 5</code>：主張代理在第二輪改成「構成障礙」，依據第七條（四）——<strong>這是正解</strong>。
 <code>seq 6</code>：查核代理回「第七條（四）在規章中並不存在」，把它推回「不構成障礙」。
@@ -227,7 +226,7 @@
 
 <h3>AI 工具使用揭露</h3>
 <div class="box">本報告第 3 節初稿由 {某 AI 工具}（版本）生成，經本組成員修改、補充與審核後定稿；其餘各節由本組成員撰寫，並使用 {某 AI 工具} 協助語句潤飾。<br>
-細節：第 3 節的提示詞為「請把以下四篇文獻各整理成一句話：借了什麼機制、用在哪一步」，生成後刪去兩篇最後沒用上的文獻，並逐篇核對原文頁碼。</div>
+細節：第 3 節的提示詞為「請把以下四篇文獻各整理成一句話：借了什麼機制、用在哪一步」，生成後逐篇對照原文修改，並核對書目資訊。</div>
 <table class="grid"><thead><tr><th>程式碼</th><th>由哪個 AI 工具生成</th><th>我們怎麼確認它是對的</th></tr></thead><tbody><tr><td><code>retriever.py</code> 的 <code>search()</code></td><td>{某 AI 工具}</td><td>用三個已知答案的查詢測過；發現取回筆數寫死成 3，改成參數</td></tr><tr><td>紀錄寫出函式 <code>log_event()</code></td><td>{某 AI 工具}</td><td>對照說明第六節的四件事逐項檢查；補上原本漏掉的輪次</td></tr></tbody></table>
 <div class="tnote"><span class="tlbl">老師註</span>{某 AI 工具} 要換成真實的工具名稱與版本。這一節是格式示範，範例組實際上沒有這些檔案。</div>
 
@@ -237,7 +236,7 @@
 
 <h3>另交：個人貢獻說明（1/13，每人一份）</h3>
 <p class="lbl">範例組　組員乙</p>
-<table class="kv"><tbody><tr><th>我負責什麼</th><td>查核代理，以及執行紀錄</td></tr><tr><th>我做了什麼</th><td>① 查核代理的提示詞：拿掉主張代理的依據、只給個案原文（回應表 F01），加上「沒查到只能說我沒查到」（F03）<br>② 程式裡查核回覆解析失敗的處理，改為重問一次（F02）<br>③ 把 JSON 執行紀錄轉成 Markdown 的程式<br>④ 成果報告 §6 的「架構的每一處設計從哪裡來」表，以及附錄 B 的重跑紀錄<br>⑤ 12/30 上台按下執行，驗收時操作紀錄</td></tr><tr><th>我遇到什麼問題、怎麼處理的</th><td>拿掉主張代理的依據之後，查核代理自己產生的查詢常常只有兩三個字，取回的片段跟題目無關。改成在提示詞裡要求它先寫出「這題要查哪一類規定」，再產生查詢。改前改後的查詢原文都放在附錄 B</td></tr></tbody></table>
-<div class="tnote"><span class="tlbl">老師註</span>這是範例組其中一位組員的示範。<strong>每人一份，用同一個資料夾的 <code>個人貢獻說明.docx</code> 填寫，檔名 <code>個人貢獻說明_第N組_學號.docx</code>，交到 TronClass 個人作業區，不放進成果報告</strong>，半頁以內。「我做了什麼」要<strong>具體到檔案、段落或哪一部分程式</strong>——「參與討論」「協助測試」不算。原則上同組同分，看得出分工明顯不均時才個別調整。</div>
+<table class="kv"><tbody><tr><th>我負責什麼</th><td>查核代理，以及執行紀錄</td></tr><tr><th>我做了什麼</th><td>① 查核代理的提示詞：拿掉主張代理的依據、只給個案原文（回應表 F01），加上「沒查到只能說我沒查到」（F03）<br>② 程式裡查核回覆解析失敗的處理，改為重問一次（F02）<br>③ 把 JSON 執行紀錄轉成 Markdown 的程式<br>④ 成果報告 §6 的「架構的每一處設計從哪裡來」表，以及附錄 B 的重跑紀錄<br>⑤ 12/30 上台按下執行，驗收時操作紀錄</td></tr><tr><th>我遇到什麼問題、怎麼處理的</th><td>拿掉主張代理的依據之後，查核代理自己產生的查詢常常只有兩三個字，取回的片段跟題目無關。改成在提示詞裡要求它先寫出「這題要查哪一類規定」，再產生查詢。改前改後的查詢原文都放在附錄 B</td></tr><tr><th>AI 工具使用揭露</th><td>本說明由本人撰寫，未使用任何 AI 工具。</td></tr></tbody></table>
+<div class="tnote"><span class="tlbl">老師註</span>這是範例組其中一位組員的示範。<strong>每人一份，用同一個資料夾的 <code>個人貢獻說明.docx</code> 填寫，檔名 <code>個人貢獻說明_第N組_學號.docx</code>，交到 TronClass 個人作業區，不放進成果報告</strong>，半頁以內；最後一列的 AI 工具使用揭露一句即可，不計入半頁。「我做了什麼」要<strong>具體到檔案、段落或哪一部分程式</strong>——「參與討論」「協助測試」不算。原則上同組同分，看得出分工明顯不均時才個別調整。</div>
 </section>
 </div></body></html>
