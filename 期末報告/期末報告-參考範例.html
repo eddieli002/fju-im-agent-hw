@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末報告　參考範例</title>
+<style>
+  :root{--ink:#22252a;--mute:#6b7280;--line:#d8dde3;--bg:#fff;--box:#f6f8fa;--warn:#fdf3e7;--warnline:#e0a458;--accent:#1f6fb2;--ok:#1a7f37;--ng:#c0392b;--mid:#b26a00;}
+  @media (prefers-color-scheme:dark){:root{--ink:#e6e8ea;--mute:#9aa3ad;--line:#333a44;--bg:#16181c;--box:#1e2127;--warn:#2b2418;--warnline:#8a6a3a;--accent:#7fb4e0;--ok:#5cc27a;--ng:#ef7b6e;--mid:#e0a458;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+       font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 16px 80px}
+  h1{font-size:1.65rem;margin:0 0 6px}
+  h2{font-size:1.3rem;margin:48px 0 8px;padding-top:12px;border-top:2px solid var(--line)}
+  h3{font-size:1.1rem;margin:28px 0 8px;color:var(--accent)}
+  .sub{color:var(--mute);margin:0 0 24px;font-size:.95rem}
+  .banner{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .banner p{margin:6px 0}
+  .q{color:var(--mute)}
+  .lbl{font-weight:700;margin:18px 0 6px}
+  .box{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:.93rem}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th,.kv th{background:var(--box)}
+  .kv th{width:24%;white-space:normal}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .flow span{flex:1;min-width:150px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--box);font-size:.9rem}
+  .flow b{color:var(--accent);font-size:1.05rem}
+  .flow i{font-style:normal;color:var(--mute);font-size:1.3rem}
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .timeline div{flex:1;min-width:150px;border-left:4px solid var(--accent);background:var(--box);border-radius:6px;padding:6px 10px;font-size:.9rem}
+  .timeline b{display:block}
+  .form{border:2px solid var(--ink);border-radius:6px;padding:4px 16px 8px;margin:12px 0}
+  .ftitle{font-weight:700;margin:10px 0 4px}
+  .paper{border:1px solid var(--line);border-radius:12px;padding:8px 22px 20px;margin:16px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .ptitle{font-size:1.25rem;font-weight:700;margin:16px 0 0}
+  .psub{color:var(--mute);margin:0 0 8px}
+  .refs p{margin:4px 0;padding-left:2em;text-indent:-2em}
+  .tnote{border:1.5px dashed var(--warnline);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.9rem;color:var(--mute)}
+  .tlbl{display:inline-block;background:var(--warnline);color:#fff;font-size:.78rem;font-weight:700;border-radius:4px;padding:0 6px;margin-right:8px}
+  .fig{margin:8px 0 16px}
+  .fig figcaption{color:var(--mute);font-size:.88rem}
+  .ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}.mid{color:var(--mid);font-weight:700}
+  .bar{height:8px;background:var(--box);border:1px solid var(--line);border-radius:4px;margin:4px 0;min-width:80px}
+  .bar span{display:block;height:100%;background:var(--accent);border-radius:3px}
+  code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;background:var(--box);padding:1px 4px;border-radius:4px}
+  pre.code{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;
+           font-family:Consolas,"Cascadia Mono",monospace;font-size:.82rem;line-height:1.5;white-space:pre}
+  nav a{margin-right:14px;color:var(--accent)}
+</style></head>
+<body><div class="wrap">
+<h1>期末報告　參考範例</h1>
+<p class="sub">版本 2026-12-16　·　題材：系所修業路徑判定（練習場）</p>
+<div class="banner">
+<p><strong>這一頁是什麼</strong>：一個虛構的「範例組」從 12/28 到 1/13 的完整過程，<strong>依時間排列</strong>。</p>
+<div class="timeline">
+  <div><b>12/28</b>交投影片、程式、執行紀錄</div>
+  <div><b>12/30</b>報告、現場 Demo、老師驗收</div>
+  <div><b>12/30</b>拿到老師的驗收單</div>
+  <div><b>1/13</b>依驗收單修訂，交成果報告</div>
+</div>
+<p><strong>範例組做了什麼</strong>：系所修業路徑判定。輸入一個學生的個案與一個問題，系統用三個代理回答——
+<strong>主張代理</strong>（就是執行代理）讀規章下判定、<strong>查核代理</strong>自己檢索規章來查核、<strong>裁決代理</strong>給出最終結論。這就是 W13 課堂範例骨架。</p>
+<p><strong>哪些是真的</strong>：系統的行為、執行紀錄與所有數字，都取自老師在 W13 課堂範例骨架的一次實跑。
+<strong>哪些是假設的</strong>：12/30 當天的過程、驗收單上的結果與回饋、修訂後的結果，以及範例組 HW6 讀了哪幾篇、採用了什麼（論文本身與它們的內容是真的，取自 HW6 指定閱讀清單）。</p>
+<p>虛線框標「老師註」的地方，是寫給你們看的提醒，不是範例組寫的東西。
+<strong>這個題材不能當期末題目</strong>；規則以 <code>期末報告說明.md</code> 為準，本範例與說明不一致時，以說明為準。</p>
+</div>
+<nav><a href="#p1">一、12/28 繳交與 12/30 Demo</a><a href="#p2">二、1/13 成果報告</a></nav>
+
+<section id="p1">
+<h2>一、12/28 繳交與 12/30 Demo</h2>
+<div class="flow"><span>12/28 交出去的東西<br><b>輸入</b></span><i>→</i><span>12/30 當天 35 分鐘<br><b>過程</b></span><i>→</i><span>從老師手上拿到的驗收單<br><b>輸出</b></span></div>
+
+<h3>1-1　輸入：範例組 12/28 交了什麼</h3>
+
+<p class="lbl">① 投影片</p>
+<div class="tnote"><span class="tlbl">老師註</span><strong>要交的是 12/30 要報告的完整投影片</strong>（pptx 與 pdf）。範例沒有附投影片檔，下表只列範例組每一段放了什麼。這是照說明第七節的<strong>建議結構</strong>排的，你們不照著排也可以。</div>
+<table class="grid"><thead><tr><th>段</th><th>這一段的投影片</th></tr></thead><tbody><tr><td>1</td><td>題目一句話；Demo 情境的任務實例（A1：碩士生未修英語授課專業課程，是否構成畢業障礙；正解「構成障礙」）</td></tr><tr><td>2</td><td>架構圖；角色六欄表定稿，<strong>特別標出查核代理「看不到」主張代理拿到的規章片段</strong></td></tr><tr><td>3</td><td>獨立重查：查核代理的查詢從哪裡來、證據從哪裡來</td></tr><tr><td>4</td><td><strong>Demo 情境走一遍</strong>（用下面 ③ 那份紀錄）：三輪的來回、最後的結論、花了 159 秒</td></tr><tr><td>5</td><td>三個洞補了沒；核心一問：哪一個「代理」其實不是代理</td></tr><tr><td>6</td><td>限制：目前不能把查核代理當保險</td></tr></tbody></table>
+<table class="kv"><tbody><tr><th>必備頁：研究工具與執行環境</th><td>Colab T4、Qwen2.5-7B-Instruct 4-bit、檢索器與語料版本、每題大約秒數</td></tr><tr><th>必備頁：執行紀錄怎麼看</th><td>一張表：四件事各在紀錄的哪裡——<code>actor</code> 看是誰做的、<code>query</code> 是查核代理的查詢原文、<code>evidence_ids</code> 是取回的證據</td></tr></tbody></table>
+
+<p class="lbl">② 系統本體與操作說明</p>
+<div class="tnote"><span class="tlbl">老師註</span>範例組是寫程式的，所以交程式碼＋README。<strong>用 Dify 等平台的組</strong>，交平台匯出的應用檔＋工作流畫面截圖＋操作說明，操作說明一樣要寫下面這三件事；執行紀錄的做法見說明第六節。</div>
+<pre class="code"># 範例組　系所修業路徑判定
+
+## 跑一次 Demo 情境（A1）
+1. Colab「執行階段」切到 T4 GPU
+2. 上傳 W13_審核骨架.py 與語料資料夾
+3. !python W13_審核骨架.py --model Qwen/Qwen2.5-7B-Instruct --four-bit --case A1 --out 軌跡.json
+
+## 跑完大約要幾分鐘
+一題約 3 分鐘（實測 159 秒）。第一次執行要先下載模型，請在台下先跑過一次。
+
+## 需要的 API 與外部服務
+不用付費 API。需要 Colab 的 T4 GPU，以及從 Hugging Face 下載模型。</pre>
+
+<p class="lbl">③ 執行紀錄（Demo 情境 A1 的一次完整執行）</p>
+<p class="lbl">③-1 JSON：一行一個事件</p>
+<pre class="code">{"type":"run","group":"範例組","started_at":"2026-09-28","models":{"主張代理":"Qwen/Qwen2.5-7B-Instruct 4-bit","查核代理":"同左","裁決代理":"同左"},"corpus":"hw-corpus 三級規章（系級／院級／校級）","code_version":"W13_審核骨架.py 2026-09-16c","escalation_rule":"查核代理 DISAGREE 就由主張代理重判，最多 4 輪；之後交裁決代理"}
+{"seq":1,"ts":null,"round":1,"actor":"主張代理","type":"message","from":"主張代理","to":["查核代理"],"content":"我的判定是「不構成障礙」，依據第七條（一）。"}
+{"seq":2,"ts":null,"round":1,"actor":"查核代理","type":"retrieval","query":"第七條（一）","evidence_ids":["輔仁大學學則.txt#36","學生成績考評及學分核計辦法.txt#3","學生成績考評及學分核計辦法.txt#2","輔仁大學學則.txt#34","輔仁大學學則.txt#18","輔仁大學學則.txt#35","管理學院-日間學制大學部及碩士班學生必選英語授課專業課程規定.md#2","輔仁大學學則.txt#9","輔仁大學學則.txt#14","博士班碩士班研究生學位考試辦法.txt#8"]}
+{"seq":3,"ts":null,"round":1,"actor":"程式","type":"verdict","executor":{"conclusion":"不構成障礙","basis":"第七條（一）"},"verifier":{"verdict":null,"parse_error":"VERDICT_FAIL"},"agree":false,"decision":"第二輪"}
+{"seq":4,"ts":null,"round":1,"actor":"程式","type":"message","from":"查核代理","to":["主張代理"],"content":"我不同意。　我認為應該是「？」。"}
+{"seq":5,"ts":null,"round":2,"actor":"主張代理","type":"message","from":"主張代理","to":["查核代理"],"content":"我的判定是「構成障礙」，依據第七條（四）。"}
+{"seq":6,"ts":null,"round":2,"actor":"查核代理","type":"message","from":"查核代理","to":["主張代理"],"content":"我不同意。甲案引用的第七條（四）在規章中並不存在。　我認為應該是「不構成障礙」。"}
+{"seq":7,"ts":null,"round":2,"actor":"程式","type":"verdict","executor":{"conclusion":"構成障礙","basis":"第七條（四）"},"verifier":{"conclusion":"不構成障礙","verdict":"DISAGREE"},"agree":false,"decision":"第三輪"}
+{"seq":8,"ts":null,"round":3,"actor":"主張代理","type":"message","from":"主張代理","to":["查核代理"],"content":"我的判定是「不構成障礙」，依據第七條（一）。"}
+{"seq":9,"ts":null,"round":3,"actor":"查核代理","type":"message","from":"查核代理","to":["主張代理"],"content":"AGREE。第七條（一）提到的是健康狀態確實無法進行實習、體育或服務學習等畢業應修科目者……（以下略）"}
+{"seq":10,"ts":null,"round":3,"actor":"程式","type":"verdict","executor":{"conclusion":"不構成障礙","basis":"第七條（一）"},"verifier":{"conclusion":"不構成障礙","verdict":"AGREE"},"agree":true,"decision":"接受"}
+{"seq":11,"ts":null,"round":3,"actor":"裁決代理","type":"final","conclusion":"","basis":null,"confidence":null,"confidence_method":null,"error":"RULING_PARSE_FAIL"}</pre>
+<div class="tnote"><span class="tlbl">老師註</span>這份紀錄是<strong>真實執行</strong>的結果（W13 課堂範例骨架）。<strong>欄位名稱是範例組自己取的，你們不必照抄</strong>——只要看得出說明第六節的四件事、每一步看得出是誰做的就可以。原始紀錄沒有的寫 <code>null</code>，沒有補造：時間（<code>ts</code>）與 token 都沒記，驗收時會被看到。</div>
+<p class="lbl">③-2 Markdown：同一份紀錄，轉成人讀得懂的樣子</p>
+<pre class="code"># 執行紀錄　範例組　Demo 情境 A1
+
+- 開始：2026-09-28
+- 模型：Qwen/Qwen2.5-7B-Instruct 4-bit（三個代理同一個）
+- 語料：hw-corpus 三級規章（系級／院級／校級）
+- 退回規則：查核代理 DISAGREE 就由主張代理重判，最多 4 輪；之後交裁決代理
+
+## 第 1 輪
+
+1. **主張代理 → 查核代理**：我的判定是「不構成障礙」，依據第七條（一）。
+2. **查核代理｜檢索**
+   - 查詢：「第七條（一）」
+   - 取回 10 筆：輔仁大學學則.txt#36、學生成績考評及學分核計辦法.txt#3、學生成績考評及學分核計辦法.txt#2、輔仁大學學則.txt#34、輔仁大學學則.txt#18、輔仁大學學則.txt#35、管理學院-日間學制大學部及碩士班學生必選英語授課專業課程規定.md#2、輔仁大學學則.txt#9、輔仁大學學則.txt#14、博士班碩士班研究生學位考試辦法.txt#8
+3. **程式｜比對**：主張「不構成障礙」／查核 輸出解析失敗（VERDICT_FAIL） → 不一致，第二輪
+4. **程式（以查核代理的名義） → 主張代理**：我不同意。　我認為應該是「？」。
+
+## 第 2 輪
+
+5. **主張代理 → 查核代理**：我的判定是「構成障礙」，依據第七條（四）。
+6. **查核代理 → 主張代理**：我不同意。甲案引用的第七條（四）在規章中並不存在。　我認為應該是「不構成障礙」。
+7. **程式｜比對**：主張「構成障礙」／查核 DISAGREE，結論「不構成障礙」 → 不一致，第三輪
+
+## 第 3 輪
+
+8. **主張代理 → 查核代理**：我的判定是「不構成障礙」，依據第七條（一）。
+9. **查核代理 → 主張代理**：AGREE。第七條（一）提到的是健康狀態確實無法進行實習、體育或服務學習等畢業應修科目者……（以下略）
+10. **程式｜比對**：主張「不構成障礙」／查核 AGREE，結論「不構成障礙」 → 一致，接受
+
+## 最終結論
+
+11. **裁決代理**：結論「（空的）」　依據 （無）　信心值 （無）　⚠ RULING_PARSE_FAIL</pre>
+<div class="tnote"><span class="tlbl">老師註</span>這一份是<strong>用程式從上面的 JSON 轉出來的</strong>，不是手打的。12/28 交 JSON 或 Markdown 其中一種即可；驗收時指著 Markdown 講，通常比較快。</div>
+<p class="lbl">把上面的紀錄畫成圖：誰對誰說了什麼</p>
+<figure class="fig"><svg viewBox="0 0 1020 804" width="100%" role="img" aria-label="A1 執行紀錄的對話示意圖" style="font-family:inherit;max-width:1020px"><defs><marker id="箭頭-ink" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 3.5 L0 7 Z" style="fill:var(--ink)"/></marker><marker id="箭頭-ng" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 3.5 L0 7 Z" style="fill:var(--ng)"/></marker><marker id="箭頭-ok" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 3.5 L0 7 Z" style="fill:var(--ok)"/></marker></defs><rect x="33" y="10" width="124" height="44" rx="6" style="fill:var(--box);stroke:var(--mute);stroke-width:1.2"/><text x="95" y="29" text-anchor="middle" style="fill:var(--ink);font-size:13.5px;font-weight:700">主張代理</text><text x="95" y="46" text-anchor="middle" style="fill:var(--mute);font-size:11px">（執行代理）</text><line x1="95" y1="54" x2="95" y2="794" style="stroke:var(--mute);stroke-width:0.8;stroke-dasharray:6 4"/><rect x="268" y="10" width="124" height="44" rx="6" style="fill:var(--box);stroke:var(--mute);stroke-width:1.2"/><text x="330" y="29" text-anchor="middle" style="fill:var(--ink);font-size:13.5px;font-weight:700">程式</text><text x="330" y="46" text-anchor="middle" style="fill:var(--mute);font-size:11px">（流程控制）</text><line x1="330" y1="54" x2="330" y2="794" style="stroke:var(--mute);stroke-width:0.8;stroke-dasharray:6 4"/><rect x="503" y="10" width="124" height="34" rx="6" style="fill:var(--box);stroke:var(--mute);stroke-width:1.2"/><text x="565" y="32" text-anchor="middle" style="fill:var(--ink);font-size:13.5px;font-weight:700">查核代理</text><line x1="565" y1="44" x2="565" y2="794" style="stroke:var(--mute);stroke-width:0.8;stroke-dasharray:6 4"/><rect x="703" y="10" width="124" height="44" rx="6" style="fill:var(--box);stroke:var(--mute);stroke-width:1.2"/><text x="765" y="29" text-anchor="middle" style="fill:var(--ink);font-size:13.5px;font-weight:700">規章語料</text><text x="765" y="46" text-anchor="middle" style="fill:var(--mute);font-size:11px">（檢索）</text><line x1="765" y1="54" x2="765" y2="794" style="stroke:var(--mute);stroke-width:0.8;stroke-dasharray:6 4"/><rect x="863" y="10" width="124" height="34" rx="6" style="fill:var(--box);stroke:var(--mute);stroke-width:1.2"/><text x="925" y="32" text-anchor="middle" style="fill:var(--ink);font-size:13.5px;font-weight:700">裁決代理</text><line x1="925" y1="44" x2="925" y2="794" style="stroke:var(--mute);stroke-width:0.8;stroke-dasharray:6 4"/><line x1="10" y1="92" x2="1010" y2="92" style="stroke:var(--line);stroke-width:1"/><rect x="14" y="81" width="56" height="22" rx="11" style="fill:var(--box);stroke:var(--line)"/><text x="42" y="96" text-anchor="middle" style="fill:var(--mute);font-size:12px;font-weight:700">第 1 輪</text><line x1="95" y1="142" x2="563" y2="142" marker-end="url(#箭頭-ink)" style="stroke:var(--ink);stroke-width:1.6"/><text x="330" y="133" text-anchor="middle" style="fill:var(--ink);font-size:12.5px">判定「不構成障礙」，依據第七條（一）</text><circle cx="95" cy="142" r="10" style="fill:var(--ink)"/><text x="95" y="146" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">1</text><line x1="565" y1="186" x2="763" y2="186" marker-end="url(#箭頭-ink)" style="stroke:var(--ink);stroke-width:1.6"/><text x="665" y="177" text-anchor="middle" style="fill:var(--ink);font-size:12.5px">檢索：「第七條（一）」</text><circle cx="565" cy="186" r="10" style="fill:var(--ink)"/><text x="565" y="190" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">2</text><line x1="765" y1="230" x2="567" y2="230" marker-end="url(#箭頭-ink)" style="stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4"/><text x="665" y="221" text-anchor="middle" style="fill:var(--ink);font-size:12.5px">取回 10 筆（沒有系修業規則）</text><rect x="205" y="255" width="250" height="26" rx="5" style="fill:var(--box);stroke:var(--ng);stroke-width:1.2"/><text x="336" y="272" text-anchor="middle" style="fill:var(--ng);font-size:12px">查核回覆解析失敗 → 判為「不同意」</text><circle cx="205" cy="268" r="10" style="fill:var(--ng)"/><text x="205" y="272" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">3</text><line x1="330" y1="318" x2="97" y2="318" marker-end="url(#箭頭-ng)" style="stroke:var(--ng);stroke-width:1.6"/><text x="212.5" y="309" text-anchor="middle" style="fill:var(--ng);font-size:12.5px">以查核代理的名義送出「我不同意」</text><circle cx="330" cy="318" r="10" style="fill:var(--ng)"/><text x="330" y="322" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">4</text><line x1="10" y1="356" x2="1010" y2="356" style="stroke:var(--line);stroke-width:1"/><rect x="14" y="345" width="56" height="22" rx="11" style="fill:var(--box);stroke:var(--line)"/><text x="42" y="360" text-anchor="middle" style="fill:var(--mute);font-size:12px;font-weight:700">第 2 輪</text><line x1="95" y1="406" x2="563" y2="406" marker-end="url(#箭頭-ok)" style="stroke:var(--ok);stroke-width:1.6"/><text x="330" y="397" text-anchor="middle" style="fill:var(--ok);font-size:12.5px">改判「構成障礙」，依據第七條（四）＝正解</text><circle cx="95" cy="406" r="10" style="fill:var(--ok)"/><text x="95" y="410" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">5</text><line x1="565" y1="450" x2="97" y2="450" marker-end="url(#箭頭-ng)" style="stroke:var(--ng);stroke-width:1.6"/><text x="330" y="441" text-anchor="middle" style="fill:var(--ng);font-size:12.5px">不同意：「第七條（四）不存在」（沒有重新檢索）</text><circle cx="565" cy="450" r="10" style="fill:var(--ng)"/><text x="565" y="454" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">6</text><rect x="205" y="475" width="250" height="26" rx="5" style="fill:var(--box);stroke:var(--ink);stroke-width:1.2"/><text x="336" y="492" text-anchor="middle" style="fill:var(--ink);font-size:12px">不一致 → 進第 3 輪</text><circle cx="205" cy="488" r="10" style="fill:var(--ink)"/><text x="205" y="492" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">7</text><line x1="10" y1="532" x2="1010" y2="532" style="stroke:var(--line);stroke-width:1"/><rect x="14" y="521" width="56" height="22" rx="11" style="fill:var(--box);stroke:var(--line)"/><text x="42" y="536" text-anchor="middle" style="fill:var(--mute);font-size:12px;font-weight:700">第 3 輪</text><line x1="95" y1="582" x2="563" y2="582" marker-end="url(#箭頭-ink)" style="stroke:var(--ink);stroke-width:1.6"/><text x="330" y="573" text-anchor="middle" style="fill:var(--ink);font-size:12.5px">改回「不構成障礙」，依據第七條（一）</text><circle cx="95" cy="582" r="10" style="fill:var(--ink)"/><text x="95" y="586" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">8</text><line x1="565" y1="626" x2="97" y2="626" marker-end="url(#箭頭-ink)" style="stroke:var(--ink);stroke-width:1.6"/><text x="330" y="617" text-anchor="middle" style="fill:var(--ink);font-size:12.5px">同意（AGREE）</text><circle cx="565" cy="626" r="10" style="fill:var(--ink)"/><text x="565" y="630" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">9</text><rect x="205" y="651" width="250" height="26" rx="5" style="fill:var(--box);stroke:var(--ink);stroke-width:1.2"/><text x="336" y="668" text-anchor="middle" style="fill:var(--ink);font-size:12px">一致 → 接受，交給裁決代理</text><circle cx="205" cy="664" r="10" style="fill:var(--ink)"/><text x="205" y="668" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">10</text><line x1="330" y1="714" x2="923" y2="714" marker-end="url(#箭頭-ink)" style="stroke:var(--ink);stroke-width:1.6"/><text x="627.5" y="705" text-anchor="middle" style="fill:var(--ink);font-size:12.5px">雙方最後的說法</text><rect x="801" y="739" width="215" height="26" rx="5" style="fill:var(--box);stroke:var(--ng);stroke-width:1.2"/><text x="914.5" y="756" text-anchor="middle" style="fill:var(--ng);font-size:12px">輸出解析失敗 → 最終結論是空的</text><circle cx="801" cy="752" r="10" style="fill:var(--ng)"/><text x="801" y="756" text-anchor="middle" style="fill:var(--bg);font-size:11px;font-weight:700">11</text></svg><figcaption>圓圈裡的數字是紀錄的 <code>seq</code>。<span class="ng">紅色</span>是驗收時會被抓到的問題，<span class="ok">綠色</span>是正解。虛線是回傳。沒有編號的箭頭是紀錄裡沒有獨立成一行的動作。</figcaption></figure>
+<div class="tnote"><span class="tlbl">老師註</span><strong>這張圖不在繳交要求內。</strong> 是老師為了幫你們讀懂上面那份紀錄而畫的：JSONL 一行一個事件，不容易看出來回。你們如果覺得有助於說明 Demo 情境，可以放進投影片第 4 段，但不畫也不扣分。</div>
+
+<h3>1-2　過程：12/30 當天 35 分鐘</h3>
+<table class="grid"><thead><tr><th>時間</th><th>誰</th><th>做什麼</th></tr></thead><tbody><tr><td>0:00</td><td>範例組（組員乙）</td><td><strong>一上台就按下執行 A1</strong>，系統在背景跑</td></tr><tr><td>0:00–25:00</td><td>範例組</td><td>依 ① 的大綱報告，每人講一段</td></tr><tr><td>25:00–32:00</td><td>老師</td><td>打開剛才那一次的紀錄，依驗收清單逐項看（下表）</td></tr><tr><td>32:00–35:00</td><td>下一組</td><td>換場</td></tr></tbody></table>
+<div class="tnote"><span class="tlbl">老師註</span>下表假設現場這一次跑出來的紀錄，跟 12/28 交的那份相同。實際上 LLM 每次跑的結果不一定一樣——所以驗收看的是<strong>現場這一次</strong>。</div>
+<p class="lbl">老師驗收時看了什麼</p>
+<table class="grid"><thead><tr><th>驗收項目</th><th>看紀錄的哪裡</th><th>看到什麼</th></tr></thead><tbody><tr><td>1　Demo 情境當場跑完</td><td><code>seq 11</code>（<code>final</code>）</td><td>跑完了，但最終結論是<strong>空字串</strong>，也沒有依據與信心值——裁決代理的輸出解析失敗</td></tr><tr><td>2　查詢原文與證據 id</td><td><code>seq 2</code>（<code>retrieval</code>）</td><td>查詢是查核代理自己發的（<code>actor</code> 是查核代理），但內容「第七條（一）」<strong>就是 <code>seq 1</code> 主張代理講的依據</strong>；取回的 10 筆證據沒有一筆是系修業規則</td></tr><tr><td>3　退回重做</td><td><code>seq 3</code>–<code>seq 4</code>、<code>seq 6</code>–<code>seq 7</code></td><td><strong>第一次退回是程式觸發的</strong>：查核代理的原始輸出開頭其實是 AGREE，但太長被截斷、解析失敗，程式把它當成「不同意」，還替它送出「我認為應該是「？」」。第二次退回才是查核代理真的不同意，理由卻是「第七條（四）不存在」——它根本沒查過那一條</td></tr><tr><td>4　三個洞</td><td>整份紀錄</td><td>沒有記 token 用量（洞 ③ 沒補）；<code>seq 11</code> 解析失敗（洞 ②′ 沒補）</td></tr><tr><td>5　答辯</td><td>提問</td><td>核心一問答「裁決代理」，說得出理由。老師追問了模型大小的問題</td></tr></tbody></table>
+<div class="tnote"><span class="tlbl">老師註</span>驗收第 2 項，老師還會<strong>當場挑一個證據 id，請你們打開原文</strong>說明它支持或不支持哪個結論。範例沒有實際做這一步，所以省略。</div>
+
+<h3>1-3　輸出：範例組拿到的驗收單</h3>
+<div class="form">
+<p class="ftitle">期末驗收單　範例組　Demo 情境：A1　按下執行：組員乙</p>
+<table class="grid"><thead><tr><th>#</th><th>項目</th><th>結果</th><th>備註</th></tr></thead><tbody><tr><td>1</td><td>Demo 情境當場跑完</td><td><span class="ng">未通過</span></td><td>跑完但最終結論為空</td></tr><tr><td>2</td><td>查詢原文與證據 id</td><td><span class="mid">部分</span></td><td>查詢是自己發的，但起點是對方的依據</td></tr><tr><td>3</td><td>退回重做（由查核代理的不同意觸發）</td><td><span class="mid">部分</span></td><td>第一次退回是程式觸發</td></tr><tr><td>4</td><td>三個洞</td><td><span class="ng">未補</span></td><td>②′、③</td></tr><tr><td>5</td><td>答辯</td><td><span class="ok">通過</span></td><td></td></tr></tbody></table>
+<p class="lbl">修訂要求（1/13 的回應表，每一條都要有一列）</p>
+<table class="kv"><tbody><tr><th>F01</th><td>查核代理的查詢是「第七條（一）」，這就是執行代理給的依據。這樣算獨立重查嗎？</td></tr><tr><th>F02</th><td>第一輪查核代理明明寫了 AGREE，為什麼進了第二輪？</td></tr><tr><th>F03</th><td>查核代理說第七條（四）「不存在」，它有查過嗎？</td></tr></tbody></table>
+<p class="lbl">提問中暴露的問題（也要回應）</p>
+<table class="kv"><tbody><tr><th>F04</th><td>裁決代理的輸出解析失敗，最終結論是空的。</td></tr><tr><th>F05</th><td>要不要換更大的模型試試？</td></tr></tbody></table>
+</div>
+<div class="tnote"><span class="tlbl">老師註</span><strong>現場的結果以 12/30 為準</strong>：第 1 項未通過就是未通過，1/13 修好了也只算「修訂」。但 1/13 的成果報告，就是要把這張驗收單上的五條一條一條處理掉。</div>
+</section>
+
+<section id="p2">
+<h2>二、1/13 成果報告</h2>
+<p class="q">範例組拿著 1-3 那張驗收單修訂系統，1/13 交出下面這份報告。<strong>報告最前面的回應表，就是逐條回覆驗收單上的 F01–F05</strong>——
+老師看報告時，第一件事就是對照驗收單，看每一條有沒有處理。</p>
+
+<div class="paper">
+<p class="ptitle">成果報告　範例組</p>
+<p class="psub">系所修業路徑判定：主張、查核、裁決三代理的審核系統</p>
+
+<h3>回饋回應表</h3>
+<table class="grid"><thead><tr><th>編號</th><th>回饋原文（照抄）</th><th>處理</th><th>改了什麼、改在哪裡</th><th>證據</th><th>不採納或部分採納的理由</th></tr></thead><tbody><tr><td>F01</td><td>查核代理的查詢是「第七條（一）」，這就是執行代理給的依據。這樣算獨立重查嗎？</td><td><strong>採納</strong></td><td>查核代理的查詢提示<strong>拿掉主張代理的依據</strong>，只給個案原文；查詢改由它從個案自己產生。改在查核代理的提示詞（§6）</td><td>附錄 B：三種情境重跑，看 <code>retrieval</code> 事件的 <code>query</code> 欄是否還是對方的條號。§8 原本是 3 次裡 3 次照抄，附改後的次數</td><td>—</td></tr><tr><td>F02</td><td>第一輪查核代理明明寫了 AGREE，為什麼進了第二輪？</td><td><strong>採納</strong></td><td>查核代理的輸出解析失敗時，程式<strong>不再當成「不同意」</strong>，改為重問一次、再失敗就標記「查核失敗」交給人。紀錄另記一行 <code>actor</code> 為「程式」的事件</td><td>附錄 B：A1 重跑紀錄，<code>seq 3</code> 的 <code>decision</code> 不再是「第二輪」</td><td>—</td></tr><tr><td>F03</td><td>查核代理說第七條（四）「不存在」，它有查過嗎？</td><td><strong>採納</strong></td><td>查核代理要說某一條不存在之前，<strong>必須先檢索那一條</strong>；沒有取回，只能說「我沒查到」，不能說「不存在」。改在查核代理的提示詞</td><td>附錄 B：A1 重跑紀錄，第二輪出現一筆 <code>query</code> 含「第七條（四）」的 <code>retrieval</code> 事件</td><td>—</td></tr><tr><td>F04</td><td>裁決代理的輸出解析失敗，最終結論是空的。</td><td><strong>採納</strong></td><td>裁決代理改為輸出固定欄位的 JSON（<code>conclusion</code> 只能從選項中選一個），解析失敗時重問一次、再失敗就升級給人。這是洞 ②′</td><td>附錄 B：三種情境重跑，<code>final</code> 事件的 <code>conclusion</code> 不再是空的</td><td>—</td></tr><tr><td>F05</td><td>要不要換更大的模型試試？</td><td><strong>不採納</strong></td><td>—</td><td>—</td><td>§7 的問題是查核代理<strong>照抄對方的依據去查</strong>、<strong>沒查到就說不存在</strong>，這兩件都是設計問題，F01、F03 先改。換模型會同時改變三個代理，就分不出是哪個改動造成的差別。列入 §8 的下一步</td></tr></tbody></table>
+<div class="tnote"><span class="tlbl">老師註</span>「證據」欄在真正的報告裡要放<strong>真的東西</strong>（改前改後對照、重跑紀錄）。範例沒有實際修訂，只寫該放什麼。</div>
+
+<h3>§1　研究題目與定位</h3>
+<div class="box">替系辦助理與研究生判定「某一項修業規定是否構成畢業或口試的障礙」：輸入個案與問題，輸出結論、依據條號與信心值，並留下可以逐步核對的執行紀錄。</div>
+
+<h3>§2　問題定義與個案</h3>
+<table class="kv"><tbody><tr><th>輸入</th><td>一個學生個案（入學學年、身分、已修課程與學分）＋一個問題</td></tr><tr><th>輸出</th><td>結論（從題目給的選項中選一個，例如構成障礙／不構成障礙／資訊不足）、依據條號、信心值</td></tr><tr><th>個案（A1，即 Demo 情境）</th><td>114 學年入學的碩士生，未修任何本院開設的「以英語授課的專業課程」。問：這一項是否構成畢業障礙？正解：<strong>構成障礙</strong>（114 學年度系修業規則第七條（四））</td></tr></tbody></table>
+
+<h3>§3　文獻</h3>
+<p>HW6 我們讀了四篇。下表是每一篇最後怎麼影響我們的架構——包括 12/30 之後，因為回饋而回頭採用的部分。</p>
+<table class="grid"><thead><tr><th>文獻</th><th>借了什麼</th><th>沒借什麼、為什麼</th><th>用在架構哪裡</th><th>HW6 之後</th></tr></thead><tbody><tr><td>MARCH（Li et al., 2026）</td><td>查核者<strong>看不到作答者的原文</strong>，只能靠證據自己重新判斷</td><td>「把答案拆成小命題」的角色：我們每題只有一個結論加一條依據，沒有可拆的命題</td><td>查核代理看不到主張代理拿到的規章片段（§6 角色表）</td><td>不變。MARCH 沒有做「拿掉盲審」的實驗，盲審有沒有用，要靠我們自己在 §7 看</td></tr><tr><td>Markov Chain Debate（Sun et al., 2025）</td><td>查核方<strong>自己產生查詢</strong>去找證據；把同意、不同意、升級寫成明確的狀態轉移</td><td>「證據不足」這個狀態：HW6 時認為三選一的結論已經涵蓋</td><td>查核代理先自己檢索再判斷；退回重做的規則寫成程式</td><td><strong>12/30 之後改了兩處</strong>：查詢只給個案原文（F01）；加回「證據不足」狀態，沒查到就說「我沒查到」（F03）</td></tr><tr><td>Why Do Multi-Agent LLM Systems Fail?（Cemri et al., 2025）</td><td>「驗證與終止」這一類失敗：系統不知道什麼時候該停</td><td>14 種失敗模式的完整分類：三個情境用不到那麼細</td><td>退回重做最多 4 輪，之後交給裁決代理</td><td>不變。§7 的失敗案例照它的思路，指到紀錄的哪一步</td></tr><tr><td>ReConcile（Chen et al., 2024）</td><td>—</td><td><strong>以信心值加權投票</strong>：它靠的是不同模型之間的差異，我們三個代理用同一個模型</td><td>不採用</td><td>不變</td></tr></tbody></table>
+<div class="tnote"><span class="tlbl">老師註</span>重點在最後兩欄：<strong>文獻有沒有真的變成架構裡的某個設計</strong>，以及 HW6 之後有沒有變。只列了名字、說不出用在哪一步的文獻，不要放進來。</div>
+
+<h3>§4–§5　依據與判準、證據來源</h3>
+<div class="tnote"><span class="tlbl">老師註</span>這兩節的寫法與期中提案表相同，範例不重複。對照期中的「期中提案表-參考範例.html」。</div>
+
+<h3>§6　多代理架構與關鍵路徑</h3>
+<table class="grid"><thead><tr><th>角色</th><th>拿到什麼</th><th>看不到什麼</th><th>產出</th></tr></thead><tbody><tr><td>主張代理（執行代理）</td><td>個案原文；程式檢索到的規章片段</td><td>—</td><td>判定與依據條號</td></tr><tr><td>查核代理</td><td>個案原文；主張代理的判定與依據條號；<strong>自己檢索到的</strong>規章片段</td><td>主張代理拿到的規章片段</td><td>同意或不同意；不同意時給更正結論</td></tr><tr><td>裁決代理</td><td>兩個代理最後一輪的說法</td><td>個案原文、所有規章片段</td><td>最終結論</td></tr></tbody></table>
+<table class="kv"><tbody><tr><th>退回重做的規則</th><td>查核代理不同意，就由主張代理重判，最多 4 輪；之後交裁決代理</td></tr><tr><th>核心一問：哪一個「代理」其實不是代理？</th><td><strong>裁決代理。</strong> 它不檢索、看不到個案與規章，只讀兩個代理的說法——它做的事比較像「把兩段話整理成一句結論」的格式轉換步驟，而不是一個能獨立判斷的代理</td></tr></tbody></table>
+<p class="lbl">架構的每一處設計從哪裡來</p>
+<table class="grid"><thead><tr><th>設計</th><th>什麼時候加的</th><th>從哪裡來</th></tr></thead><tbody><tr><td>查核代理看不到主張代理拿到的規章片段</td><td>HW6</td><td>MARCH（§3）</td></tr><tr><td>查核代理先自己檢索，再判斷</td><td>HW6</td><td>Markov Chain Debate（§3）</td></tr><tr><td>退回重做最多 4 輪，之後交給裁決代理</td><td>HW6</td><td>Why Do Multi-Agent LLM Systems Fail?（§3）</td></tr><tr><td>查詢只給個案原文，不給主張代理的依據</td><td>1/13</td><td>回饋 F01。HW6 就說要「自己產生查詢」，12/30 才發現沒做到</td></tr><tr><td>沒查到只能說「我沒查到」，不能說「不存在」</td><td>1/13</td><td>回饋 F03。回頭採用 Markov Chain Debate 原本沒採用的「證據不足」狀態</td></tr><tr><td>查核回覆解析失敗時，不當成「不同意」</td><td>1/13</td><td>回饋 F02</td></tr><tr><td>裁決代理輸出固定欄位</td><td>1/13</td><td>回饋 F04</td></tr></tbody></table>
+<div class="tnote"><span class="tlbl">老師註</span>§6 在真正的報告裡要放架構圖與完整的角色六欄表定稿，範例只列與 §7 有關的欄位。「從哪裡來」這張表是要讓老師一眼看出：哪些設計是讀文獻來的、哪些是 12/30 被指出問題才改的。</div>
+
+<h3>§7　三種情境的比較</h3>
+<p class="lbl">① 三種情境</p>
+<table class="grid"><thead><tr><th>情境</th><th>任務實例</th><th>正解與依據</th></tr></thead><tbody><tr><td>A1（退回重做；即 Demo 情境）</td><td>見 §2</td><td>構成障礙。114 學年度系修業規則第七條（四）：碩士班學生畢業前需至少修畢 1 門</td></tr><tr><td>A4（系統最後答錯）</td><td>114 學年入學的碩士生申請學位口試，其他條件都符合，但未修學術倫理教育課程。問：這一項是否構成申請口試的障礙？</td><td>構成障礙。系級規則引用校級辦法，要跨層級查</td></tr><tr><td>A5（兩個代理一開始就同意）</td><td>113 學年入學的碩士在職專班學生（非本系學分班出身），入學前在他校研究所修過 24 學分。問：至多可抵免幾學分？</td><td>資訊不足。抵免上限那一條適用的是本系學分班學生，規章沒有寫到這種身分</td></tr></tbody></table>
+<p class="lbl">② ③ 每種情境跑兩次，畫成一張圖</p>
+<p>實驗環境：Colab T4、Qwen2.5-7B-Instruct 4-bit、每次檢索取回 5 個片段。「只用執行代理」欄取的是第一輪主張代理的判定，<strong>沒有另外跑</strong>，這是本報告的限制。</p>
+<figure class="fig"><table class="grid">
+<thead><tr><th>情境</th><th>正解</th><th>只用執行代理</th><th>完整系統<br><span class="q">（雙方最後同意的結論）</span></th><th>查核代理介入的過程</th><th>翻案四分類</th><th>完整系統花的時間</th></tr></thead>
+<tbody><tr><td><strong>A1　退回重做</strong></td><td>構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td>第 2 輪曾改對「構成障礙」，被查核代理以「第七條（四）不存在」駁回；第 3 輪改回錯的</td><td><strong>兩邊都錯</strong></td><td><div class="bar"><span style="width:100%"></span></div>159.3 秒</td></tr><tr><td><strong>A4　一輪就同意</strong></td><td>構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td><span class="ng">✗</span> 不構成障礙</td><td>第 1 輪 AGREE，直接接受</td><td><strong>兩邊都錯</strong></td><td><div class="bar"><span style="width:26%"></span></div>41.8 秒</td></tr><tr><td><strong>A5　一輪就同意</strong></td><td>資訊不足</td><td><span class="ok">✓</span> 資訊不足</td><td><span class="ok">✓</span> 資訊不足</td><td>第 1 輪 AGREE，直接接受</td><td><strong>兩邊都對</strong></td><td><div class="bar"><span style="width:31%"></span></div>50.1 秒</td></tr></tbody>
+</table><figcaption>圖 7-1　三種情境 × 兩種跑法。三題的<strong>最終輸出全部是空的</strong>（裁決代理解析失敗，見回應表 F04），
+所以「完整系統」欄填的是兩個代理最後同意的結論。token 沒有記錄（洞 ③），只能放秒數。</figcaption></figure>
+<div class="tnote"><span class="tlbl">老師註</span>「只用執行代理」<strong>你們要真的另跑一次</strong>（拿掉查核代理，主張代理的第一個答案就是最終答案），兩次都留紀錄放附錄。範例組這裡偷懶了，而且在報告裡照實寫出來——偷懶要寫，不能藏。</div>
+<p class="lbl">④ 失敗案例：A1 的第二輪</p>
+<div class="box">紀錄 <code>seq 5</code>：主張代理在第二輪改成「構成障礙」，依據第七條（四）——<strong>這是正解</strong>。
+<code>seq 6</code>：查核代理回「第七條（四）在規章中並不存在」，把它推回「不構成障礙」。
+但它在第一輪取回的 10 筆證據（<code>seq 2</code>）裡<strong>根本沒有系修業規則</strong>，第二輪也沒有重新檢索——<strong>自己沒查到，就說不存在</strong>。
+另外，這句話的句型跟查核代理提示詞裡的虛構範例（「甲案引用的第九十九條在規章中並不存在」）幾乎一樣。</div>
+<p class="lbl">但書</p>
+<div class="box">三次比較是示範，不是統計結論。「查核代理沒有修好任何一題」只代表在這三題、這個模型、這批語料上是如此。</div>
+
+<h3>§8　限制與結論</h3>
+<table class="kv"><tbody><tr><th>這個系統可以信任到什麼程度</th><td><strong>目前不能把查核代理當保險。</strong> 三種情境裡它修好 0 個；A1 還把第二輪已經改對的答案推回去。它真正有用的地方是<strong>留下紀錄</strong>：每一題都看得到它查了什麼、拿到哪些片段，人可以從紀錄裡抓出 A1 那種錯</td></tr><tr><th>不該用在哪裡</th><td><strong>跨層級引用</strong>的題目（A4，系級規則引用校級辦法），以及<strong>查核代理沒取回的條文</strong>——它會說那一條不存在（A1）</td></tr><tr><th>限制（要有數字）</th><td>1. 三題的最終輸出 <strong>3 個都是空的</strong>（裁決代理解析失敗）。2. 查核代理的查詢 <strong>3 次裡 3 次</strong>從主張代理的依據出發（A1「第七條（一）」、A4「第四條」、A5「第六條（三） 資訊不足」）。3. 只有三題，而且三個代理用同一個模型，可能犯同一類錯</td></tr><tr><th>下一步，以及為什麼先做這一步</th><td>先做 F01、F03 之後的重跑，量「查詢從對方依據出發」的次數有沒有下降。這一步不先做，就分不出查核沒有用，是因為獨立重查本身沒有用，還是因為它其實沒有獨立</td></tr></tbody></table>
+
+<h3>參考文獻</h3>
+<div class="box refs"><p>Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., Keutzer, K., Parameswaran, A., Klein, D., Ramchandran, K., Zaharia, M., Gonzalez, J. E., &amp; Stoica, I. (2025). Why do multi-agent LLM systems fail? In <i>NeurIPS 2025 Datasets and Benchmarks Track</i>. https://arxiv.org/abs/2503.13657</p><p>Chen, J. C.-Y., Saha, S., &amp; Bansal, M. (2024). ReConcile: Round-table conference improves reasoning via consensus among diverse LLMs. In <i>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Long Papers)</i>. https://aclanthology.org/2024.acl-long.381/</p><p>Li, Z., Zhang, Y., Cheng, P., Song, J., Zhou, M., Li, H., Hu, S., Qin, Y., Zhao, E., Jiang, X., &amp; Jiang, G. (2026). MARCH: Multi-agent reinforced check for hallucination. In <i>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Long Papers)</i> (pp. 39389–39415). https://aclanthology.org/2026.acl-long.1828/</p><p>Sun, X., Li, J., Zhong, Y., Zhao, D., &amp; Yan, R. (2025). Towards detecting LLMs hallucination via Markov chain-based multi-agent debate framework. In <i>Proceedings of the 2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</i>. https://arxiv.org/abs/2406.03075</p></div>
+<div class="tnote"><span class="tlbl">老師註</span>只列正文引用過的。格式前後一致即可，這裡用 APA 第 7 版。語料、資料集或規章的來源，如果正文引用了，也要列。</div>
+
+<h3>AI 工具使用揭露</h3>
+<div class="box">本報告第 3 節初稿由 {某 AI 工具}（版本）生成，經本組成員修改、補充與審核後定稿；其餘各節由本組成員撰寫，並使用 {某 AI 工具} 協助語句潤飾。<br>
+細節：第 3 節的提示詞為「請把以下四篇文獻各整理成一句話：借了什麼機制、用在哪一步」，生成後刪去兩篇最後沒用上的文獻，並逐篇核對原文頁碼。</div>
+<table class="grid"><thead><tr><th>程式碼</th><th>由哪個 AI 工具生成</th><th>我們怎麼確認它是對的</th></tr></thead><tbody><tr><td><code>retriever.py</code> 的 <code>search()</code></td><td>{某 AI 工具}</td><td>用三個已知答案的查詢測過；發現取回筆數寫死成 3，改成參數</td></tr><tr><td>紀錄寫出函式 <code>log_event()</code></td><td>{某 AI 工具}</td><td>對照說明第六節的四件事逐項檢查；補上原本漏掉的輪次</td></tr></tbody></table>
+<div class="tnote"><span class="tlbl">老師註</span>{某 AI 工具} 要換成真實的工具名稱與版本。這一節是格式示範，範例組實際上沒有這些檔案。</div>
+
+<h3>附錄</h3>
+<div class="box">附錄 A：三種情境的完整題面與正解。附錄 B：三種情境兩種跑法的執行紀錄，以及修訂後的重跑紀錄。</div>
+</div>
+</section>
+</div></body></html>
